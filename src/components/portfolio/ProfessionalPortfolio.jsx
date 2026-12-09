@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import portfolioData from '../../data/portfolioData'
 import { soundManager } from '../../utils/sounds'
+import ProjectPreview from '../ui/ProjectPreview'
 
 export default function ProfessionalPortfolio({ onBackToGame }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -231,6 +232,7 @@ export default function ProfessionalPortfolio({ onBackToGame }) {
                 </div>
 
                 <div className="space-y-3">
+                  {proj.previewType && <ProjectPreview type={proj.previewType} />}
                   <p className="text-sm text-gray-300 leading-relaxed"><strong className="text-gray-100">Overview:</strong> {proj.overview}</p>
                   <p className="text-sm text-gray-400 leading-relaxed"><strong className="text-gray-200">Problem addressed:</strong> {proj.problem}</p>
                   <div>
@@ -241,15 +243,27 @@ export default function ProfessionalPortfolio({ onBackToGame }) {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {proj.tech.map((t, tIdx) => (
-                    <span
-                      key={tIdx}
-                      className="bg-black/60 text-xs text-gray-300 px-2.5 py-1 rounded border border-gray-700 font-mono"
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-gray-800">
+                  <div className="flex flex-wrap gap-2">
+                    {proj.tech.map((t, tIdx) => (
+                      <span
+                        key={tIdx}
+                        className="bg-black/60 text-xs text-gray-300 px-2.5 py-1 rounded border border-gray-700 font-mono"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  {proj.repoUrl && (
+                    <a
+                      href={proj.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mc-btn bg-gray-800 hover:bg-gray-700 text-cyan-300 text-[10px] px-3 py-1.5 rounded"
                     >
-                      {t}
-                    </span>
-                  ))}
+                      💻 View on GitHub ↗
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

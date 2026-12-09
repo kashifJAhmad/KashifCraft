@@ -1,3 +1,14 @@
+// Essential tools & placeable blocks for KashifCraft Creative Mode
+
+export const PICKAXE_TOOL = {
+  kind: 'tool',
+  id: 'pickaxe',
+  name: 'Pickaxe',
+  color: '#4AEDD9',
+  emoji: '⛏️',
+  description: 'Mine & instant-break placed blocks',
+}
+
 export const BLOCK_TYPES = [
   {
     id: 'grass',
@@ -8,6 +19,7 @@ export const BLOCK_TYPES = [
     journeyKey: 'about',
     journeyLabel: 'About Me',
     emoji: '🌱',
+    isJourney: true,
   },
   {
     id: 'wood',
@@ -18,6 +30,7 @@ export const BLOCK_TYPES = [
     journeyKey: 'education',
     journeyLabel: 'Education',
     emoji: '📚',
+    isJourney: true,
   },
   {
     id: 'iron',
@@ -27,7 +40,8 @@ export const BLOCK_TYPES = [
     sideColor: '#A8A8A8',
     journeyKey: 'skills',
     journeyLabel: 'Technical Skills',
-    emoji: '⛏️',
+    emoji: '⚙️',
+    isJourney: true,
   },
   {
     id: 'gold',
@@ -38,6 +52,7 @@ export const BLOCK_TYPES = [
     journeyKey: 'achievements',
     journeyLabel: 'Achievements',
     emoji: '🏆',
+    isJourney: true,
   },
   {
     id: 'diamond',
@@ -48,6 +63,7 @@ export const BLOCK_TYPES = [
     journeyKey: 'projects',
     journeyLabel: 'Projects',
     emoji: '💎',
+    isJourney: true,
   },
   {
     id: 'emerald',
@@ -58,7 +74,92 @@ export const BLOCK_TYPES = [
     journeyKey: 'goals',
     journeyLabel: 'Career Goals',
     emoji: '🎯',
+    isJourney: true,
   },
+  {
+    id: 'stone',
+    name: 'Stone',
+    color: '#7f8c8d',
+    topColor: '#95a5a6',
+    sideColor: '#636e72',
+    journeyKey: null,
+    journeyLabel: 'Building Material',
+    emoji: '🪨',
+    isJourney: false,
+  },
+  {
+    id: 'torch',
+    name: 'Torch',
+    color: '#f59e0b',
+    topColor: '#fde047',
+    sideColor: '#92400e',
+    journeyKey: null,
+    journeyLabel: 'Light Source',
+    emoji: '🔥',
+    isLight: true,
+    isJourney: false,
+  },
+  {
+    id: 'brick',
+    name: 'Brick',
+    color: '#b45309',
+    topColor: '#d97706',
+    sideColor: '#92400e',
+    journeyKey: null,
+    journeyLabel: 'Building Material',
+    emoji: '🧱',
+    isJourney: false,
+  },
+  {
+    id: 'glass',
+    name: 'Glass',
+    color: '#7dd3fc',
+    topColor: '#bae6fd',
+    sideColor: '#38bdf8',
+    journeyKey: null,
+    journeyLabel: 'Transparent Block',
+    emoji: '🪟',
+    transparent: true,
+    isJourney: false,
+  },
+  {
+    id: 'leaves',
+    name: 'Leaves',
+    color: '#2e7d32',
+    topColor: '#43a047',
+    sideColor: '#1b5e20',
+    journeyKey: null,
+    journeyLabel: 'Decoration',
+    emoji: '🌿',
+    isJourney: false,
+  },
+  {
+    id: 'glowstone',
+    name: 'Glowstone',
+    color: '#fde047',
+    topColor: '#fef08a',
+    sideColor: '#eab308',
+    journeyKey: null,
+    journeyLabel: 'Glowing Block',
+    emoji: '💡',
+    isLight: true,
+    isJourney: false,
+  },
+]
+
+export const JOURNEY_BLOCKS = BLOCK_TYPES.filter((b) => b.isJourney)
+
+// Default 9-slot hotbar: Slot 1 = Pickaxe tool, Slots 2-7 = Journey Blocks, Slots 8-9 = Stone & Torch
+export const DEFAULT_HOTBAR = [
+  { kind: 'tool', id: 'pickaxe' },
+  { kind: 'block', blockIndex: 0 }, // Grass
+  { kind: 'block', blockIndex: 1 }, // Wood
+  { kind: 'block', blockIndex: 2 }, // Iron
+  { kind: 'block', blockIndex: 3 }, // Gold
+  { kind: 'block', blockIndex: 4 }, // Diamond
+  { kind: 'block', blockIndex: 5 }, // Emerald
+  { kind: 'block', blockIndex: 6 }, // Stone
+  { kind: 'block', blockIndex: 7 }, // Torch
 ]
 
 export const STRUCTURE_INFO = [
@@ -66,7 +167,7 @@ export const STRUCTURE_INFO = [
     id: 'about',
     name: 'Wooden House',
     subtitle: 'About Me',
-    position: [-14, 0, -8],
+    position: [-24, 0, -14],
     color: '#8B6914',
     accentColor: '#A0783C',
     roofColor: '#6B4F12',
@@ -77,7 +178,7 @@ export const STRUCTURE_INFO = [
     id: 'skills',
     name: 'Mining Area',
     subtitle: 'Technical Skills',
-    position: [14, 0, -8],
+    position: [24, 0, -14],
     color: '#808080',
     accentColor: '#999999',
     roofColor: '#666666',
@@ -88,7 +189,7 @@ export const STRUCTURE_INFO = [
     id: 'projects',
     name: 'Construction Zone',
     subtitle: 'Projects',
-    position: [-14, 0, 10],
+    position: [-24, 0, 16],
     color: '#D2691E',
     accentColor: '#FF8C00',
     roofColor: '#A0522D',
@@ -99,7 +200,7 @@ export const STRUCTURE_INFO = [
     id: 'achievements',
     name: 'Diamond Palace',
     subtitle: 'Achievements',
-    position: [14, 0, 10],
+    position: [24, 0, 4],
     color: '#4AEDD9',
     accentColor: '#7DF9F1',
     roofColor: '#2BB5AA',
@@ -110,7 +211,7 @@ export const STRUCTURE_INFO = [
     id: 'education',
     name: 'Library',
     subtitle: 'Education',
-    position: [0, 0, -16],
+    position: [0, 0, -25],
     color: '#A0522D',
     accentColor: '#CD853F',
     roofColor: '#7B3F24',
@@ -121,12 +222,23 @@ export const STRUCTURE_INFO = [
     id: 'contact',
     name: 'Village',
     subtitle: 'Contact',
-    position: [0, 0, 18],
+    position: [0, 0, 26],
     color: '#DAA520',
     accentColor: '#FFD700',
     roofColor: '#B8860B',
     emoji: '🏘️',
     panel: 'contact',
+  },
+  {
+    id: 'goals',
+    name: 'Emerald Shrine',
+    subtitle: 'Career Goals',
+    position: [13, 0, 0],
+    color: '#50C878',
+    accentColor: '#72E89D',
+    roofColor: '#2E8B57',
+    emoji: '🎯',
+    panel: 'goals',
   },
 ]
 

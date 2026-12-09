@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import useGameStore from '../store/gameStore'
 
 const QUERY = '(prefers-reduced-motion: reduce)'
 
@@ -19,5 +20,7 @@ function getSnapshot() {
 }
 
 export default function useReducedMotion() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => false)
+  const osPref = useSyncExternalStore(subscribe, getSnapshot, () => false)
+  const settingPref = useGameStore((s) => s.settings?.reducedMotion)
+  return Boolean(osPref || settingPref)
 }

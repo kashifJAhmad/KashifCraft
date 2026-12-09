@@ -42,6 +42,8 @@ const portfolioData = {
         problem: 'Algorithm behavior can be difficult to follow when it is presented only as code or text.',
         features: ['Visual, step-by-step demonstrations of algorithm behavior'],
         tech: ['Python', 'AI'],
+        previewType: 'algorithm',
+        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Connect Four AI',
@@ -49,6 +51,8 @@ const portfolioData = {
         problem: 'The project explores how a game-playing algorithm evaluates possible moves in a two-player game.',
         features: ['AI opponent based on Minimax', 'Alpha-Beta Pruning to reduce the search space'],
         tech: ['Python', 'AI', 'Game Dev'],
+        previewType: 'connect4',
+        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Smart Home Automation',
@@ -56,6 +60,8 @@ const portfolioData = {
         problem: 'The project explores remote monitoring and control of home appliances.',
         features: ['ESP32-based appliance control', 'Remote monitoring'],
         tech: ['ESP32', 'IoT', 'C'],
+        previewType: 'smarthome',
+        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Student Attendance Tracking Portal',
@@ -63,6 +69,8 @@ const portfolioData = {
         problem: 'Attendance records need a clear way to be maintained and reviewed.',
         features: ['Attendance record management', 'Real-time reporting'],
         tech: ['Web Dev', 'SQL'],
+        previewType: 'attendance',
+        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Smart Irrigation System',
@@ -70,6 +78,8 @@ const portfolioData = {
         problem: 'Irrigation can use water inefficiently when it does not account for soil and environmental conditions.',
         features: ['Soil moisture-based irrigation decisions', 'Environmental conditions inform water use'],
         tech: ['IoT', 'Embedded'],
+        previewType: 'irrigation',
+        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
     ],
   },

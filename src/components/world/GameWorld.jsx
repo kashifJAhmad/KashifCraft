@@ -1,11 +1,18 @@
-import { Suspense, useEffect } from 'react'
-import { Canvas, useThree } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { Suspense, useEffect, useRef, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
+import * as THREE from 'three'
+import useGameStore from '../../store/gameStore'
 import Terrain from './Terrain'
 import Water from './Water'
 import Trees from './Trees'
 import SkyEnvironment from './SkyEnvironment'
 import Structures from './Structures'
+import Player from './Player'
+import ThirdPersonCamera from './ThirdPersonCamera'
+import NPCGuide from './NPCGuide'
+import Checkpoints from './Checkpoints'
+import Collectibles from './Collectibles'
+import WorldProps from './WorldProps'
 import BlockManager from '../blocks/BlockManager'
 
 function Loader() {
@@ -17,97 +24,152 @@ function Loader() {
   )
 }
 
-function ResponsiveCamera() {
-  const { camera, size } = useThree()
+const DAY_SKY = new THREE.Color('#87CEEB')
+const NIGHT_SKY = new THREE.Color('#0f172a')
+const DAY_SUN = new THREE.Color('#fff8e7')
+const NIGHT_MOON = new THREE.Color('#93c5fd')
 
-  useEffect(() => {
-    const aspect = size.width / Math.max(size.height, 1)
-    const target = [0, 2, 0]
-    const portrait = aspect < 0.65
-    const tablet = aspect < 0.95
-    const compact = aspect < 1.25
-    const fov = portrait ? 78 : tablet ? 70 : compact ? 62 : 54
-    const distance = portrait ? 37 : tablet ? 39 : compact ? 41 : 39
-    const horizontalFov = 2 * Math.atan(Math.tan((fov * Math.PI) / 360) * aspect)
-    const widthFit = 34 / Math.max(2 * Math.tan(horizontalFov / 2), 0.1)
-    const depthFit = 37 / Math.max(2 * Math.tan((fov * Math.PI) / 360), 0.1)
-    const fitDistance = Math.max(distance, Math.min(Math.max(widthFit, depthFit), distance + 8))
+function AtmosphereController({ onNightChange }) {
+  const { scene, gl } = useThree()
+  const dayNightMode = useGameStore((s) => s.settings.dayNightMode)
+  const graphicsQuality = useGameStore((s) => s.settings.graphicsQuality)
+  const factorRef = useRef(dayNightMode === 'night' ? 0 : 1)
+  const dirLightRef = useRef()
+  const ambLightRef = useRef()
+  const hemiLightRef = useRef()
+  const fogRef = useRef()
+  const skyScratch = useRef(new THREE.Color())
+  const lastNightFlag = useRef(dayNightMode === 'night')
+  const [dayFactorState, setDayFactorState] = useState(dayNightMode === 'night' ? 0 : 1)
+  const tickAccumRef = useRef(0)
 
-    camera.fov = fov
-    camera.position.set(0, target[1] + fitDistance * 0.48, target[2] + fitDistance * 0.88)
-    camera.lookAt(target)
-    camera.updateProjectionMatrix()
-  }, [camera, size.width, size.height])
+  const lastDayFactorSent = useRef(dayNightMode === 'night' ? 0 : 1)
 
-  return null
-}
+  useFrame(({ clock }, rawDelta) => {
+    const delta = Math.min(rawDelta, 0.05)
+    let target = 1
+    if (dayNightMode === 'night') {
+      target = 0
+    } else if (dayNightMode === 'auto') {
+      // Smooth 70-second full day/night cycle
+      target = 0.5 + 0.5 * Math.cos(clock.getElapsedTime() * ((Math.PI * 2) / 70))
+    }
 
-function ResponsiveOrbitControls() {
-  const { size } = useThree()
-  const aspect = size.width / Math.max(size.height, 1)
-  const compact = aspect < 1.2
+    factorRef.current = THREE.MathUtils.lerp(factorRef.current, target, Math.min(1, delta * 3))
+    const f = factorRef.current
+
+    skyScratch.current.copy(NIGHT_SKY).lerp(DAY_SKY, f)
+    gl.setClearColor(skyScratch.current)
+    if (fogRef.current) {
+      fogRef.current.color.copy(skyScratch.current)
+    }
+    if (scene.background) {
+      scene.background = skyScratch.current
+    }
+
+    if (ambLightRef.current) {
+      ambLightRef.current.intensity = THREE.MathUtils.lerp(0.28, 0.6, f)
+    }
+    if (hemiLightRef.current) {
+      hemiLightRef.current.intensity = THREE.MathUtils.lerp(0.18, 0.35, f)
+    }
+    if (dirLightRef.current) {
+      dirLightRef.current.intensity = THREE.MathUtils.lerp(0.35, 0.9, f)
+      dirLightRef.current.color.copy(NIGHT_MOON).lerp(DAY_SUN, f)
+    }
+
+    const nightNow = f < 0.45
+    if (nightNow !== lastNightFlag.current) {
+      lastNightFlag.current = nightNow
+      onNightChange?.(nightNow)
+    }
+
+    tickAccumRef.current += delta
+    if (tickAccumRef.current > 0.25 && Math.abs(f - lastDayFactorSent.current) > 0.01) {
+      tickAccumRef.current = 0
+      lastDayFactorSent.current = f
+      setDayFactorState(f)
+    }
+  })
+
+  const shadowMapSize = graphicsQuality === 'high' ? 2048 : 1024
+  const shadowsEnabled = graphicsQuality !== 'low'
+  const fogFar = graphicsQuality === 'low' ? 125 : 165
 
   return (
-    <OrbitControls
-      makeDefault
-      enablePan
-      enableZoom
-      enableRotate
-      minDistance={compact ? 12 : 10}
-      maxDistance={compact ? 62 : 58}
-      maxPolarAngle={Math.PI / 2.15}
-      minPolarAngle={0.2}
-      target={[0, 1, 0]}
-      enableDamping
-      dampingFactor={0.08}
-    />
+    <>
+      <fog ref={fogRef} attach="fog" args={['#87CEEB', 60, fogFar]} />
+      <ambientLight ref={ambLightRef} intensity={0.6} />
+      <directionalLight
+        ref={dirLightRef}
+        position={[30, 42, 20]}
+        intensity={0.9}
+        color="#fff8e7"
+        castShadow={shadowsEnabled}
+        shadow-mapSize-width={shadowMapSize}
+        shadow-mapSize-height={shadowMapSize}
+        shadow-camera-near={1}
+        shadow-camera-far={105}
+        shadow-camera-left={-38}
+        shadow-camera-right={38}
+        shadow-camera-top={38}
+        shadow-camera-bottom={-38}
+        shadow-bias={-0.0002}
+      />
+      <hemisphereLight ref={hemiLightRef} args={['#87CEEB', '#5da832', 0.35]} />
+      <SkyEnvironment dayFactor={dayFactorState} />
+    </>
   )
 }
 
 export default function GameWorld() {
+  const graphicsQuality = useGameStore((s) => s.settings.graphicsQuality)
+  const dayNightMode = useGameStore((s) => s.settings.dayNightMode)
+  const [isNight, setIsNight] = useState(dayNightMode === 'night')
+  const [tabVisible, setTabVisible] = useState(
+    typeof document === 'undefined' ? true : document.visibilityState === 'visible'
+  )
+
+  useEffect(() => {
+    const onVisChange = () => {
+      setTabVisible(document.visibilityState === 'visible')
+    }
+    document.addEventListener('visibilitychange', onVisChange)
+    return () => document.removeEventListener('visibilitychange', onVisChange)
+  }, [])
+
+  const dpr =
+    graphicsQuality === 'low' ? [1, 1] : graphicsQuality === 'medium' ? [1, 1.35] : [1, 1.85]
+  const shadowsEnabled = graphicsQuality !== 'low'
+
   return (
     <Canvas
-      shadows
-      dpr={[1, 1.5]}
-      camera={{ position: [0, 20, 30], fov: 55, near: 0.1, far: 250 }}
-      gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
+      shadows={shadowsEnabled}
+      dpr={dpr}
+      frameloop={tabVisible ? 'always' : 'never'}
+      camera={{ position: [0, 8, 20], fov: 55, near: 0.1, far: 250 }}
+      gl={{ antialias: graphicsQuality !== 'low', alpha: false, powerPreference: 'high-performance' }}
       style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}
       onCreated={({ gl }) => {
         gl.setClearColor('#87CEEB')
       }}
     >
-      <fog attach="fog" args={['#87CEEB', 50, 120]} />
-
-      {/* Lighting */}
-      <ambientLight intensity={0.55} />
-      <directionalLight
-        position={[30, 40, 20]}
-        intensity={0.85}
-        color="#fff8e7"
-        castShadow
-        shadow-mapSize-width={1024}
-        shadow-mapSize-height={1024}
-        shadow-camera-near={1}
-        shadow-camera-far={100}
-        shadow-camera-left={-40}
-        shadow-camera-right={40}
-        shadow-camera-top={40}
-        shadow-camera-bottom={-40}
-        shadow-bias={-0.0001}
-      />
-      <hemisphereLight args={['#87CEEB', '#5da832', 0.3]} />
+      <AtmosphereController onNightChange={setIsNight} />
 
       <Suspense fallback={<Loader />}>
-        <SkyEnvironment />
         <Terrain />
         <Water />
         <Trees />
-        <Structures />
+        <Structures isNight={isNight} />
+        <WorldProps isNight={isNight} />
+        <Checkpoints />
+        <Collectibles />
+        <NPCGuide />
+        <Player />
         <BlockManager />
       </Suspense>
 
-      <ResponsiveCamera />
-      <ResponsiveOrbitControls />
+      <ThirdPersonCamera />
     </Canvas>
   )
 }
