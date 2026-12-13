@@ -4,9 +4,8 @@ class SoundManager {
     this.muted = false
     this.sfxVolume = 0.65
     this.musicVolume = 0.25
-    this.musicTimer = null
+    this.musicAudio = null
     this.musicPlaying = false
-    this.noteIndex = 0
     this.unlocked = false
   }
 
@@ -29,6 +28,9 @@ class SoundManager {
     this.muted = !settings.soundEnabled
     this.sfxVolume = typeof settings.sfxVolume === 'number' ? settings.sfxVolume : 0.65
     this.musicVolume = typeof settings.musicVolume === 'number' ? settings.musicVolume : 0.25
+    if (this.musicAudio) {
+      this.musicAudio.volume = this.muted ? 0 : Math.max(0, Math.min(1, this.musicVolume))
+    }
 
     if (this.muted || this.musicVolume <= 0.01) {
       this.stopMusic()
@@ -42,6 +44,9 @@ class SoundManager {
     if (val) {
       this.stopMusic()
     } else if (this.unlocked && this.musicVolume > 0.01) {
+      if (this.musicAudio) {
+        this.musicAudio.volume = Math.max(0, Math.min(1, this.musicVolume))
+      }
       this.startMusic()
     }
   }
@@ -49,56 +54,33 @@ class SoundManager {
   startMusic() {
     if (this.muted || this.musicVolume <= 0.01 || this.musicPlaying || !this.unlocked) return
     this.init()
-    if (!this.ctx) return
+    if (typeof window === 'undefined') return
 
-    this.musicPlaying = true
-    // Gentle C-major pentatonic ambient chord progression (original procedural pad)
-    const sequence = [
-      [261.63, 329.63, 392.0], // C major
-      [220.0, 261.63, 329.63], // A minor
-      [174.61, 220.0, 261.63], // F major
-      [196.0, 246.94, 293.66], // G major
-    ]
-
-    const playNextPad = () => {
-      if (!this.musicPlaying || this.muted || this.musicVolume <= 0.01 || !this.ctx) return
-      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
-      try {
-        const chord = sequence[this.noteIndex % sequence.length]
-        this.noteIndex += 1
-        const t = this.ctx.currentTime
-        const vol = Math.min(0.08, this.musicVolume * 0.06)
-
-        chord.forEach((freq, idx) => {
-          const osc = this.ctx.createOscillator()
-          const gain = this.ctx.createGain()
-          osc.type = idx === 0 ? 'sine' : 'triangle'
-          osc.frequency.setValueAtTime(freq, t)
-
-          gain.gain.setValueAtTime(0.0001, t)
-          gain.gain.linearRampToValueAtTime(vol / chord.length, t + 1.0)
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + 3.8)
-
-          osc.connect(gain)
-          gain.connect(this.ctx.destination)
-          osc.start(t)
-          osc.stop(t + 3.9)
-        })
-      } catch {
-        // Ignore audio scheduling errors
-      }
+    if (!this.musicAudio) {
+      const audio = new Audio('/audio/grateful.mp3')
+      audio.loop = true
+      audio.preload = 'auto'
+      audio.addEventListener('error', () => {
+        this.musicPlaying = false
+        console.error('Background music failed to load from /audio/grateful.mp3', audio.error)
+      })
+      this.musicAudio = audio
     }
 
-    playNextPad()
-    this.musicTimer = window.setInterval(playNextPad, 4000)
+    this.musicAudio.volume = Math.max(0, Math.min(1, this.musicVolume))
+    this.musicPlaying = true
+    const playRequest = this.musicAudio.play()
+    if (playRequest && typeof playRequest.catch === 'function') {
+      playRequest.catch((error) => {
+        this.musicPlaying = false
+        console.error('Background music could not be played', error)
+      })
+    }
   }
 
   stopMusic() {
     this.musicPlaying = false
-    if (this.musicTimer) {
-      window.clearInterval(this.musicTimer)
-      this.musicTimer = null
-    }
+    this.musicAudio?.pause()
   }
 
   play(type) {
