@@ -28,13 +28,9 @@ export const BUILDING_COLLIDERS = [
 export const TREE_POSITIONS = [
   // Inner scenic groves (away from roads & buildings)
   { pos: [-8, -6], h: 4, leaves: '#2e7d32' },
-  { pos: [-11, 8], h: 5, leaves: '#2e7d32' },
   { pos: [7, -8], h: 4, leaves: '#2e7d32' },
-  { pos: [8, 8], h: 4, leaves: '#1b5e20' },
   { pos: [-10, -16], h: 4, leaves: '#388e3c' },
   { pos: [10, -14], h: 5, leaves: '#43a047' },
-  { pos: [-9, 15], h: 5, leaves: '#2e7d32' },
-  { pos: [9, 14], h: 4, leaves: '#388e3c' },
 
   // Expanded outer forest & meadow groves
   { pos: [-18, -22], h: 5, leaves: '#1b5e20' },

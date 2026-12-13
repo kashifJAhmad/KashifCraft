@@ -122,23 +122,30 @@ export default function Terrain() {
   const tempObject = useMemo(() => new THREE.Object3D(), [])
 
   useEffect(() => {
-    const populate = (ref, list, scaleY = 1) => {
+    const populate = (ref, list, scaleY = 1, tintVariation = 0) => {
       if (!ref.current) return
+      const tint = new THREE.Color()
       list.forEach((pos, i) => {
         tempObject.position.set(pos[0], pos[1], pos[2])
         tempObject.scale.set(1, scaleY, 1)
         tempObject.updateMatrix()
         ref.current.setMatrixAt(i, tempObject.matrix)
+        if (tintVariation > 0) {
+          const shade = 1 + (((i * 37) % 13) - 6) * tintVariation
+          tint.setRGB(shade, shade, shade)
+          ref.current.setColorAt(i, tint)
+        }
       })
       ref.current.instanceMatrix.needsUpdate = true
+      if (ref.current.instanceColor) ref.current.instanceColor.needsUpdate = true
     }
 
-    populate(normalMeshRef, normalBlocks)
+    populate(normalMeshRef, normalBlocks, 1, 0.012)
     populate(buildMeshRef, buildBlocks)
-    populate(pathMeshRef, pathBlocks)
+    populate(pathMeshRef, pathBlocks, 1, 0.01)
     populate(plazaMeshRef, plazaBlocks)
-    populate(mountainMeshRef, mountainBlocks)
-    populate(snowCapMeshRef, snowCapBlocks)
+    populate(mountainMeshRef, mountainBlocks, 1, 0.012)
+    populate(snowCapMeshRef, snowCapBlocks, 1, 0.008)
 
     if (flowerMeshRef.current) {
       const color = new THREE.Color()

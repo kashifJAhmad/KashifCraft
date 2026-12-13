@@ -70,13 +70,13 @@ export default function InventoryBar() {
     >
       {/* Active Tool / Block Banner */}
       <div
-        className="inventory-selected-info mb-1.5 max-w-full bg-black/80 px-2.5 py-1 rounded text-center border border-gray-600 shadow-md"
+        className="inventory-selected-info mb-1.5 max-w-full bg-black/95 px-3 py-1.5 rounded text-center border-2 border-gray-400 shadow-lg"
         aria-live="polite"
       >
-        <span className="font-pixel text-[8px] sm:text-[9px] text-yellow-300">
+        <span className="font-pixel text-[9px] sm:text-[11px] text-yellow-200">
           [{selectedSlot + 1}] {activeItem.emoji} {activeItem.name}
         </span>
-        <span className="font-pixel text-[7px] sm:text-[8px] text-gray-300 ml-2">
+        <span className="font-sans text-xs sm:text-sm text-gray-100 ml-2">
           {activeSlot?.kind === 'tool'
             ? '• Held in Hand (Click blocks to break)'
             : activeItem.isJourney
@@ -119,12 +119,12 @@ export default function InventoryBar() {
               }
             >
               {/* Slot Number */}
-              <span className="absolute top-0.5 left-1 font-pixel text-[7px] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.9)]">
+              <span className="absolute top-0.5 left-1 font-pixel text-[9px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,1)]">
                 {idx + 1}
               </span>
 
               {/* Emoji Icon */}
-              <span className="text-base sm:text-lg filter drop-shadow" aria-hidden="true">
+              <span className="text-lg sm:text-xl filter drop-shadow" aria-hidden="true">
                 {item.emoji}
               </span>
 

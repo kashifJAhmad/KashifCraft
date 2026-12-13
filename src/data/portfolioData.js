@@ -34,7 +34,7 @@ const portfolioData = {
   projects: {
     title: 'Projects',
     icon: '🏗️',
-    description: 'A selection of projects spanning algorithm visualization, game-playing AI, web applications, and embedded systems.',
+    description: 'Selected project work and all currently public repositories from my GitHub profile.',
     items: [
       {
         name: 'AI Algorithm Visualizer',
@@ -43,7 +43,6 @@ const portfolioData = {
         features: ['Visual, step-by-step demonstrations of algorithm behavior'],
         tech: ['Python', 'AI'],
         previewType: 'algorithm',
-        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Connect Four AI',
@@ -52,7 +51,6 @@ const portfolioData = {
         features: ['AI opponent based on Minimax', 'Alpha-Beta Pruning to reduce the search space'],
         tech: ['Python', 'AI', 'Game Dev'],
         previewType: 'connect4',
-        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Smart Home Automation',
@@ -61,7 +59,6 @@ const portfolioData = {
         features: ['ESP32-based appliance control', 'Remote monitoring'],
         tech: ['ESP32', 'IoT', 'C'],
         previewType: 'smarthome',
-        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Student Attendance Tracking Portal',
@@ -70,7 +67,6 @@ const portfolioData = {
         features: ['Attendance record management', 'Real-time reporting'],
         tech: ['Web Dev', 'SQL'],
         previewType: 'attendance',
-        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
       },
       {
         name: 'Smart Irrigation System',
@@ -79,7 +75,54 @@ const portfolioData = {
         features: ['Soil moisture-based irrigation decisions', 'Environmental conditions inform water use'],
         tech: ['IoT', 'Embedded'],
         previewType: 'irrigation',
-        repoUrl: 'https://github.com/kashifJAhmad?tab=repositories',
+      },
+      {
+        name: 'SmritiCare',
+        overview: 'An offline-first mobile cognitive-care and memory-support platform for patients, families, and caregivers.',
+        problem: 'Support and daily care tools need to remain useful even when internet access is limited.',
+        features: ['Cognitive stimulation games', 'Memory diary and care reminders', 'Offline-first data synchronization'],
+        tech: ['React Native', 'TypeScript', 'Node.js', 'PostgreSQL'],
+        repoUrl: 'https://github.com/kashifJAhmad/SmritiCare',
+      },
+      {
+        name: 'KashifCraft',
+        overview: 'This Minecraft-inspired 3D portfolio turns project and career information into an explorable voxel world.',
+        problem: 'A conventional portfolio can make browsing a developer journey feel static.',
+        features: ['Interactive 3D world', 'Explorable portfolio sections', 'Creative building inventory'],
+        tech: ['React', 'Three.js', 'React Three Fiber', 'Vite'],
+        repoUrl: 'https://github.com/kashifJAhmad/KashifCraft',
+      },
+      {
+        name: 'Student Tracker',
+        overview: 'A student management system with a responsive interface, authentication, and a MySQL-backed API.',
+        problem: 'Student records and account management need a single, structured web application.',
+        features: ['Admin registration and login', 'Student management dashboard', 'REST API with MySQL'],
+        tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'MySQL'],
+        repoUrl: 'https://github.com/kashifJAhmad/Html-learning',
+      },
+      {
+        name: 'RedFlag Fraud Detection',
+        overview: 'A SQL analysis project that identifies suspicious banking transaction patterns.',
+        problem: 'Large transaction datasets can hide suspicious behavior across time, amount, and location.',
+        features: ['12 fraud detection patterns', 'CTEs and window functions', 'Cross-pattern analysis'],
+        tech: ['MySQL', 'SQL', 'Analytics'],
+        repoUrl: 'https://github.com/kashifJAhmad/redflag-fraud-detection-sql',
+      },
+      {
+        name: 'SpendDNA Personal Financial Analyzer',
+        overview: 'A Python project that analyzes six months of transactions and produces spending insights.',
+        problem: 'Transaction histories are difficult to interpret without cleaning, categorization, and trend analysis.',
+        features: ['Vendor and category detection', 'Monthly and time-of-day trends', 'Anomaly detection'],
+        tech: ['Python', 'Pandas', 'NumPy'],
+        repoUrl: 'https://github.com/kashifJAhmad/spenddna-personal-financial-analyzer',
+      },
+      {
+        name: 'WhatsApp Group Chat Analyzer',
+        overview: 'A Python notebook that extracts activity and communication insights from exported group chats.',
+        problem: 'Chat exports contain useful activity patterns that are hard to summarize by reading messages manually.',
+        features: ['Participant and activity analysis', 'Response and silence patterns', 'NumPy activity heatmap'],
+        tech: ['Python', 'NumPy', 'Jupyter Notebook'],
+        repoUrl: 'https://github.com/kashifJAhmad/whatsapp-group-chat-analyzer',
       },
     ],
   },

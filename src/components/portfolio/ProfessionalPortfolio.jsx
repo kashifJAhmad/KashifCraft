@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import portfolioData from '../../data/portfolioData'
 import { soundManager } from '../../utils/sounds'
 import ProjectPreview from '../ui/ProjectPreview'
+import GitHubIcon from '../ui/GitHubIcon'
 
 export default function ProfessionalPortfolio({ onBackToGame }) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
@@ -119,6 +120,15 @@ export default function ProfessionalPortfolio({ onBackToGame }) {
               className="mc-btn bg-gray-800 hover:bg-gray-700 text-white px-4 py-2.5 rounded font-pixel text-xs"
             >
               📫 Get In Touch
+            </a>
+            <a
+              href={portfolioData.contact.links.github.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mc-btn flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2.5 rounded font-pixel text-xs"
+            >
+              <GitHubIcon className="h-4 w-4" />
+              GitHub
             </a>
           </div>
         </header>
@@ -261,7 +271,10 @@ export default function ProfessionalPortfolio({ onBackToGame }) {
                       rel="noopener noreferrer"
                       className="mc-btn bg-gray-800 hover:bg-gray-700 text-cyan-300 text-[10px] px-3 py-1.5 rounded"
                     >
-                      💻 View on GitHub ↗
+                      <span className="inline-flex items-center gap-1.5">
+                        <GitHubIcon className="h-4 w-4" />
+                        View on GitHub ↗
+                      </span>
                     </a>
                   )}
                 </div>
@@ -363,7 +376,7 @@ export default function ProfessionalPortfolio({ onBackToGame }) {
                 rel="noopener noreferrer"
                 className="mc-btn flex items-center justify-center gap-3 bg-gray-800 hover:bg-gray-700 text-white py-3.5 rounded text-xs font-pixel transition-transform hover:scale-105"
               >
-                <span>💻</span>
+                <GitHubIcon />
                 <span>GitHub Profile</span>
               </a>
               <a

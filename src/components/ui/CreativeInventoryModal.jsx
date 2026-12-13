@@ -48,12 +48,12 @@ export default function CreativeInventoryModal() {
         aria-modal="true"
         aria-labelledby="creative-inv-title"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl max-h-[88dvh] overflow-y-auto bg-[#2a2d36] border-4 border-t-white border-l-white border-b-gray-900 border-r-gray-900 p-5 text-white shadow-2xl"
+        className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-[#202630] border-4 border-t-white border-l-white border-b-gray-900 border-r-gray-900 p-5 sm:p-6 text-white shadow-2xl"
       >
         <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-700">
           <div className="flex items-center gap-2">
             <span className="text-xl" aria-hidden="true">🎒</span>
-            <h2 id="creative-inv-title" className="font-pixel text-sm sm:text-base text-yellow-300">
+            <h2 id="creative-inv-title" className="font-pixel text-sm sm:text-lg text-yellow-200">
               Creative Inventory
             </h2>
           </div>
@@ -69,7 +69,7 @@ export default function CreativeInventoryModal() {
 
         {/* Essential Tools */}
         <div className="mb-4">
-          <h3 className="font-pixel text-[10px] text-cyan-300 mb-2">Essential Tools</h3>
+          <h3 className="font-pixel text-xs text-cyan-200 mb-2">Essential Tools</h3>
           <button
             type="button"
             onClick={() => {
@@ -77,14 +77,14 @@ export default function CreativeInventoryModal() {
               setSelectedSlot(0)
               setOpen(false)
             }}
-            className="flex items-center gap-3 w-full sm:w-auto bg-slate-800 hover:bg-slate-700 border-2 border-cyan-400/70 rounded p-3 text-left"
+            className="flex items-center gap-3 w-full bg-slate-900 hover:bg-slate-800 border-2 border-cyan-300 rounded p-3 sm:p-4 text-left"
           >
             <span className="text-2xl">{PICKAXE_TOOL.emoji}</span>
             <div>
-              <div className="font-pixel text-[10px] text-yellow-300">
+              <div className="font-pixel text-xs text-yellow-200">
                 {PICKAXE_TOOL.name} (Slot 1)
               </div>
-              <div className="text-xs text-gray-300 mt-0.5">
+              <div className="text-sm text-gray-100 mt-1 leading-relaxed">
                 Equip in hand to swing and mine placed blocks immediately.
               </div>
             </div>
@@ -94,10 +94,10 @@ export default function CreativeInventoryModal() {
         {/* Choose Target Hotbar Slot (2-9) */}
         <div className="mb-3">
           <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-            <h3 className="font-pixel text-[10px] text-emerald-300">
+            <h3 className="font-pixel text-xs text-emerald-200">
               All Blocks (Assigning to Hotbar Slot #{targetSlot + 1})
             </h3>
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center gap-1.5">
               {hotbar.slice(1).map((_, idx) => {
                 const slotNum = idx + 1
                 return (
@@ -105,10 +105,12 @@ export default function CreativeInventoryModal() {
                     key={slotNum}
                     type="button"
                     onClick={() => setTargetSlot(slotNum)}
-                    className={`px-2 py-1 font-pixel text-[8px] rounded border ${
+                    aria-pressed={targetSlot === slotNum}
+                    aria-label={`Choose hotbar slot ${slotNum + 1}`}
+                    className={`min-w-10 min-h-10 px-2 py-1 font-pixel text-[10px] rounded border-2 ${
                       targetSlot === slotNum
-                        ? 'bg-yellow-400 text-black border-white'
-                        : 'bg-gray-800 text-gray-300 border-gray-600'
+                        ? 'bg-yellow-300 text-black border-white'
+                        : 'bg-gray-900 text-gray-100 border-gray-500 hover:border-yellow-200'
                     }`}
                   >
                     {slotNum + 1}
@@ -119,7 +121,7 @@ export default function CreativeInventoryModal() {
           </div>
 
           {/* All Placeable Blocks Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {BLOCK_TYPES.map((block, blockIdx) => {
               const unlocked = block.isJourney && discoveredJourney[block.id]
               return (
@@ -131,20 +133,24 @@ export default function CreativeInventoryModal() {
                     assignHotbarBlock(targetSlot, blockIdx)
                     setOpen(false)
                   }}
-                  className="flex items-center gap-2.5 p-2.5 rounded bg-black/40 hover:bg-black/65 border border-gray-600 hover:border-yellow-300 text-left transition-colors"
+                  aria-label={`Assign ${block.name} to hotbar slot ${targetSlot + 1}${unlocked ? ', journey block discovered' : ''}`}
+                  className="flex items-center gap-3 p-3 rounded bg-gray-950 hover:bg-gray-900 border-2 border-gray-600 hover:border-yellow-200 text-left transition-colors"
                 >
                   <div
-                    className="w-9 h-9 rounded-sm border border-white/40 flex items-center justify-center text-lg shrink-0"
+                    className="w-11 h-11 rounded-sm border-2 border-white/70 flex items-center justify-center text-xl shrink-0 shadow-inner"
                     style={{ backgroundColor: block.color }}
                   >
                     {block.emoji}
                   </div>
                   <div className="min-w-0">
-                    <div className="font-pixel text-[9px] text-white truncate">
-                      {block.name} {unlocked ? '★' : ''}
+                    <div className="font-pixel text-[10px] sm:text-xs text-white truncate">
+                      {block.name}
                     </div>
-                    <div className="text-[11px] text-gray-400 truncate">
-                      {block.isJourney ? `Journey: ${block.journeyLabel}` : block.journeyLabel}
+                    <div className="text-xs text-gray-200 truncate mt-1">
+                      {block.journeyLabel}
+                    </div>
+                    <div className={`text-[10px] font-semibold mt-1 ${unlocked ? 'text-emerald-300' : 'text-gray-400'}`}>
+                      {unlocked ? '★ Discovered' : block.isJourney ? 'Journey block' : 'Creative block'}
                     </div>
                   </div>
                 </button>

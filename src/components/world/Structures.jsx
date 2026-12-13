@@ -27,15 +27,15 @@ function FloatingLabel({ name, subtitle, emoji, isHighlighted, isNearby }) {
         <div
           className={`flex items-center gap-2 px-3 py-1.5 rounded-sm font-pixel text-[10px] text-white shadow-xl border-2 ${
             isHighlighted
-              ? 'bg-mc-green/95 border-yellow-300 ring-2 ring-yellow-400'
-              : 'bg-black/80 border-gray-400'
+              ? 'bg-[#14532d] border-yellow-200 ring-2 ring-yellow-300'
+              : 'bg-[#090d12] border-gray-200'
           }`}
           style={{ imageRendering: 'pixelated' }}
         >
           <span className="text-sm">{emoji}</span>
           <div className="text-left">
-            <div className="font-bold text-yellow-300">{name}</div>
-            <div className="text-[8px] text-gray-200">
+            <div className="font-sans text-sm font-bold text-yellow-100">{name}</div>
+            <div className="font-sans text-xs text-white">
               {isNearby ? `${subtitle} • Press [E]` : subtitle}
             </div>
           </div>

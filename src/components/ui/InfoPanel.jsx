@@ -3,6 +3,7 @@ import useGameStore from '../../store/gameStore'
 import portfolioData from '../../data/portfolioData'
 import { soundManager } from '../../utils/sounds'
 import ProjectPreview from './ProjectPreview'
+import GitHubIcon from './GitHubIcon'
 
 const SECTION_ANIMATIONS = {
   about: 'section-motion-door',
@@ -164,7 +165,8 @@ export default function InfoPanel() {
                       rel="noopener noreferrer"
                       className="mc-btn px-2.5 py-1 bg-gray-800 hover:bg-gray-700 text-[9px] text-cyan-300 rounded"
                     >
-                      💻 GitHub ↗
+                      <GitHubIcon className="h-4 w-4" />
+                      GitHub ↗
                     </a>
                   )}
                 </div>
@@ -238,7 +240,7 @@ export default function InfoPanel() {
                 rel="noopener noreferrer"
                 className="mc-btn flex items-center justify-center gap-2 bg-gray-800 hover:bg-gray-700 text-center py-3 rounded"
               >
-                <span>💻</span>
+                <GitHubIcon />
                 <span>GitHub</span>
               </a>
               <a
@@ -314,7 +316,7 @@ export default function InfoPanel() {
 
         {/* Dynamic Body Content */}
         <div className="info-panel-content my-2 min-h-0 flex-1 space-y-3">
-          <p className="text-xs text-gray-400 leading-relaxed">{data.description}</p>
+          <p className="text-sm text-gray-200 leading-relaxed">{data.description}</p>
           {renderContent()}
         </div>
 
